@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07151b">
+  <meta name="description" content="Direktori website personal siswa X SIJA 2.">
+  <title>X SIJA 2 — Student Web Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07151b;
+      --panel: rgba(14, 34, 42, .76);
+      --panel-strong: #102a33;
+      --line: rgba(179, 226, 226, .13);
+      --text: #edf8f6;
+      --muted: #91aaa9;
+      --aqua: #9de7e5;
+      --aqua-strong: #65d2d0;
+      --lime: #c8f36b;
+      --lime-dark: #1b321f;
+      --radius: 18px;
+      --shadow: 0 18px 55px rgba(0,0,0,.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% -12%, rgba(72,154,155,.22), transparent 38rem),
+        radial-gradient(ellipse at 95% 5%, rgba(103,154,92,.12), transparent 32rem),
+        linear-gradient(160deg, #0a2028 0%, var(--bg) 48%, #09171d 100%);
+      font-family: "DM Sans", sans-serif;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .17;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 75%);
+    }
+    a { color: inherit; }
+    .shell { width: min(1160px, calc(100% - 44px)); margin: 0 auto; position: relative; }
+    .topbar {
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .08em; font-size: 13px; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 3px; padding: 7px; border: 1px solid rgba(157,231,229,.35);
+      border-radius: 10px; background: rgba(157,231,229,.08);
+    }
+    .brand-mark i { display:block; border-radius: 2px; background: var(--aqua); }
+    .brand-mark i:nth-child(2), .brand-mark i:nth-child(4), .brand-mark i:nth-child(8) { opacity:.4; }
+    .top-note { color: var(--muted); font: 10px "DM Mono", monospace; letter-spacing: .13em; text-transform: uppercase; }
+    .hero { padding: 76px 0 46px; max-width: 780px; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--lime); font: 11px "DM Mono",monospace; letter-spacing:.18em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:26px; height:1px; background:var(--lime); }
+    h1 { margin: 18px 0 14px; font: 800 clamp(42px, 7vw, 76px)/.98 Manrope,sans-serif; letter-spacing:-.065em; }
+    h1 span { color: var(--aqua); }
+    .intro { max-width: 590px; color: #a9c0bf; font-size: 15px; line-height: 1.8; margin: 0; }
+    .hero-meta { display:flex; align-items:center; gap:10px; margin-top:28px; flex-wrap:wrap; }
+    .meta-chip { padding:8px 12px; border:1px solid var(--line); border-radius:999px; color:#b8cecb; font:11px "DM Mono",monospace; }
+    .meta-chip strong { color:var(--lime); font-weight:500; }
+    .directory { padding: 18px 0 90px; }
+    .toolbar {
+      display:grid; grid-template-columns:minmax(220px,1fr) auto; gap:14px;
+      align-items:center; margin-bottom:18px;
+    }
+    .searchbox { position:relative; }
+    .searchbox svg { position:absolute; left:16px; top:50%; transform:translateY(-50%); width:17px; color:#8ba9a7; }
+    .searchbox input {
+      width:100%; height:48px; padding:0 16px 0 45px; border-radius:13px;
+      border:1px solid var(--line); outline:none; color:var(--text);
+      background:rgba(13,34,42,.82); font:13px "DM Sans",sans-serif;
+      transition:border-color .2s, box-shadow .2s;
+    }
+    .searchbox input:focus { border-color:rgba(157,231,229,.65); box-shadow:0 0 0 3px rgba(101,210,208,.1); }
+    .searchbox input::placeholder { color:#718b8b; }
+    .filters { display:flex; gap:7px; flex-wrap:wrap; justify-content:flex-end; }
+    .filter {
+      border:1px solid var(--line); background:rgba(13,34,42,.72); color:#a8bfbd;
+      border-radius:999px; padding:10px 14px; font:600 11px "DM Sans",sans-serif;
+      cursor:pointer; transition:.2s;
+    }
+    .filter:hover { border-color:rgba(157,231,229,.4); color:var(--text); }
+    .filter.active { background:var(--lime); border-color:var(--lime); color:#172719; }
+    .list-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:22px 2px 14px; }
+    .list-title { font:700 13px Manrope,sans-serif; letter-spacing:.01em; }
+    .list-title span { color:var(--muted); font-weight:500; margin-left:7px; }
+    .sort-note { color:#6f8988; font:10px "DM Mono",monospace; }
+    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
+    .student-card {
+      min-width:0; position:relative; overflow:hidden; padding:16px;
+      min-height:180px; border:1px solid var(--line); border-radius:var(--radius);
+      background:linear-gradient(145deg, rgba(19,48,57,.92), rgba(12,31,39,.92));
+      box-shadow:0 8px 24px rgba(0,0,0,.08);
+      display:flex; flex-direction:column; transition:transform .22s,border-color .22s,background .22s;
+    }
+    .student-card::after {
+      content:""; position:absolute; width:110px; height:110px; right:-58px; top:-58px;
+      border:1px solid rgba(157,231,229,.11); border-radius:50%;
+      box-shadow:0 0 0 14px rgba(157,231,229,.025),0 0 0 28px rgba(157,231,229,.018);
+      pointer-events:none;
+    }
+    .student-card:hover { transform:translateY(-4px); border-color:rgba(157,231,229,.38); background:linear-gradient(145deg,rgba(23,57,65,.98),rgba(13,35,43,.98)); }
+    .card-top { display:flex; justify-content:space-between; align-items:center; }
+    .number { color:#9bb6b4; font:10px "DM Mono",monospace; letter-spacing:.1em; }
+    .status { display:flex; align-items:center; gap:6px; color:#9db3b1; font:9px "DM Mono",monospace; }
+    .dot { width:6px; height:6px; border-radius:50%; background:#536c6b; }
+    .student-card.has-link .dot { background:var(--lime); box-shadow:0 0 9px rgba(200,243,107,.5); }
+    .avatar {
+      width:42px; height:42px; margin:19px 0 13px; display:grid; place-items:center;
+      border-radius:13px; color:var(--aqua); background:rgba(157,231,229,.1);
+      border:1px solid rgba(157,231,229,.17);
+    }
+    .avatar svg { width:20px; height:20px; }
+    .student-name { min-height:20px; margin:0 0 15px; color:#e8f5f2; font:600 14px Manrope,sans-serif; letter-spacing:-.02em; }
+    .student-name.empty { color:#789291; font:500 12px "DM Mono",monospace; }
+    .card-action {
+      display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto;
+      width:100%; padding:10px 12px; border:1px solid rgba(200,243,107,.26);
+      border-radius:10px; color:var(--lime); background:rgba(200,243,107,.07);
+      text-decoration:none; font:700 10px "DM Sans",sans-serif; transition:.2s;
+    }
+    .card-action:hover { background:var(--lime); color:#172719; border-color:var(--lime); }
+    .card-action.disabled { color:#708886; border-color:var(--line); background:rgba(255,255,255,.025); pointer-events:none; }
+    .card-action svg { width:13px; height:13px; flex:none; }
+    .empty-state { display:none; text-align:center; padding:55px 20px; color:var(--muted); border:1px dashed var(--line); border-radius:var(--radius); }
+    .empty-state.show { display:block; }
+    footer { padding:24px 0 34px; border-top:1px solid var(--line); color:#718987; font:10px "DM Mono",monospace; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    footer strong { color:#a7c1be; font-weight:500; }
+    @media (max-width:900px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width:620px) {
+      .shell { width:min(100% - 30px, 520px); }
+      .topbar { height:64px; } .top-note { display:none; }
+      .hero { padding:58px 0 34px; } .intro { font-size:14px; }
+      .toolbar { grid-template-columns:1fr; } .filters { justify-content:flex-start; }
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .student-card { min-height:170px; padding:13px; border-radius:15px; }
+      .avatar { margin:15px 0 10px; }
+      .student-name { font-size:12px; }
+    }
+    @media (max-width:360px) { .grid { grid-template-columns:1fr; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="topbar" aria-label="Navigasi utama">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span>X SIJA 2</span>
+      </div>
+      <div class="top-note">Student digital showcase / 2026</div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Class directory · SIJA</div>
+      <h1>Ideas become<br><span>websites.</span></h1>
+      <p class="intro">Ruang digital untuk karya dan identitas siswa X SIJA 2. Jelajahi website personal, temukan ide baru, dan lihat bagaimana setiap siswa membangun sesuatu dari awal.</p>
+      <div class="hero-meta">
+        <span class="meta-chip"><strong>36</strong> STUDENT SLOTS</span>
+        <span class="meta-chip">PERSONAL WEBSITE PROJECT</span>
+        <span class="meta-chip">SMK · SIJA 2</span>
+      </div>
+    </header>
+
+    <main class="directory">
+      <section class="toolbar" aria-label="Pencarian dan filter siswa">
+        <label class="searchbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+          <input id="search" type="search" placeholder="Cari nomor absen atau nama siswa..." autocomplete="off">
+        </label>
+        <div class="filters" role="group" aria-label="Filter website">
+          <button class="filter active" data-filter="all" aria-pressed="true">Semua <span id="countAll">36</span></button>
+          <button class="filter" data-filter="ready" aria-pressed="false">Ada website</button>
+          <button class="filter" data-filter="pending" aria-pressed="false">Belum ada</button>
+        </div>
+      </section>
+
+      <div class="list-head">
+        <div class="list-title">Daftar siswa <span id="resultCount">36 siswa</span></div>
+        <div class="sort-note">URUT BERDASARKAN NOMOR ABSEN</div>
+      </div>
+      <section class="grid" id="studentGrid" aria-label="Daftar 36 siswa"></section>
+      <div class="empty-state" id="emptyState">Tidak ada siswa yang cocok dengan pencarian.</div>
+    </main>
+
+    <footer>
+      <span>© 2026 <strong>X SIJA 2</strong> · Student Web Directory</span>
+      <span>Built for ideas, made by students.</span>
+    </footer>
+  </div>
+
+  <script>
+    /*
+      EDIT BAGIAN INI:
+      - name: isi nama siswa. Biarkan "" jika masih ingin kosong.
+      - url: ganti dengan link GitHub Pages / website siswa.
+      - url: "" akan membuat tombol menjadi "Belum tersedia".
+      Urutan array = nomor absen.
+    */
+    const websiteLinks = [
+      "https://pemulaaaaaaaa.github.io/WEB-UAS/",
+      "https://aeleyasija.github.io/ProjekAkhir/",
+      "https://ian2011-gntg.github.io/Projek-web/",
+      "https://arianijunialifawibowo-design.github.io/04-proyek-tugas-akhir/",
+      "",
+      "https://belvavavava.github.io/jobsheet_github_AskiyaBelvaRamadhan/",
+      "https://07aurafelciaxsija2-rgb.github.io/jobsheet.github.AuraFelciaLanggengBushae/",
+      "https://08berlyanakiranaxsija2-cmd.github.io/jobsheet.github.berlyanakiranalarasati/index.html?btn=Submit",
+      "https://teofansija2-dotcom.github.io/Personal-Web-Teofan/",
+      "https://onlyrenkaito.github.io/Personal-Web-Hafizh/index.html",
+      "https://davianganteng.github.io/lastproject/",
+      "https://davinarkha-commits.github.io/Davin/",
+      "https://vynyao3-cell.github.io/viole7/",
+      "https://evelyndenisxsija-commits.github.io/14-evelyndenis/",
+      "https://fausta15.github.io/jobsheet.github.Fausta-/",
+      "https://16faylovasija2-ai.github.io/16-faylova/",
+      "https://hidayatulmunawaroh.github.io/Jobsheet.GitHub.HidayatulMunawaroh/",
+      "https://kkaynnaell.github.io/jobsheet.github.Kayana/",
+      "https://vynnsanz1-netizen.github.io/jobsheet-github-kevin/index.html",
+      "https://velloalvaro122-code.github.io/Website-Personal/",
+      "https://brianxsija2.github.io/Project/",
+      "https://michaelvanho12-jpg.github.io/Jobsheet/",
+      "https://mikalsyududu.github.io/tugasakhir/",
+      "https://aqilsija24.github.io/Personal-Web/",
+      "https://hantzy134.github.io/pppp/",
+      "https://qiimaawork.github.io/26-rifqinur/",
+      "",
+      "",
+      "https://sunnaerzen.github.io/Personal-Project/",
+      "https://mbohhh.github.io/sat-e/",
+      "https://soviasvia-cell.github.io/Mpia-Web-Project-1/",
+      "https://surfli-1122.github.io/Personal-Web-Rafli/index.html",
+      "https://ungeputriayuningtyas.github.io/ungeputri/",
+      "https://vfitzella-ctrl.github.io/Personal-Web/",
+      "https://35wildanfakhryal.github.io/35.-Wildan-Fakhry-a.f/",
+      "https://36zoraanyaxsija2-star.github.io/zoraanya/"
+];
+
+    const studentNames = [
+      "Abu Sejati",
+      "Aeleya Nira Valencia",
+      "Al Athar Gerald Hendian",
+      "Ariani Junialifa Wiboeo",
+      "",
+      "Askiya Belva Ramadhan",
+      "Aura Felcia Langgeng Bushae",
+      "Berlyana Kirana Larasati",
+      "Cornelius Teofan Carmano",
+      "Daffaa Hafizh Rahman",
+      "Davian Fawwaz Wijaya",
+      "Davin Arkhana",
+      "Davin Fernando",
+      "Evelyn Denis Avrilya",
+      "Fausta Dahayu Sabela Hendria",
+      "Faylova Fidelia",
+      "Hidayatul Munawaroh",
+      "Kayana Bunga Saputri",
+      "Kevin Gilang Sangkara",
+      "Kristian jati oannes",
+      "Laurensius Brian Surya A",
+      "Michael Vanho Adrian",
+      "Mikal Ristian Ahmad",
+      "Muhammad Raqilla Defansyah",
+      "Raihan Adya Pranaja",
+      "Rifqi Nur Hidayat Putra Pratama",
+      "",
+      "",
+      "Sandy Unnora Adnan",
+      "Satria Ganda Wijaya",
+      "Sovi Asvia",
+      "Surya Rafli Syahrullah",
+      "Unge Putri Ayuningtyas",
+      "Vuarrel Novian Fitzella",
+      "Wildan Fakhry Al Farizi",
+      "Zora Anya Dominica"
+];
+
+    const students = Array.from({ length: 36 }, (_, index) => ({
+      number: index + 1,
+      name: studentNames[index] || "",
+      url: websiteLinks[index] || ""
+    }));
+
+    const grid = document.getElementById("studentGrid");
+    const search = document.getElementById("search");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+    const filterButtons = [...document.querySelectorAll(".filter")];
+    let activeFilter = "all";
+
+    const personIcon = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="3.2"></circle>
+        <path d="M5.5 20c.7-3.6 3-5.4 6.5-5.4s5.8 1.8 6.5 5.4"></path>
+      </svg>`;
+
+    function render() {
+      const query = search.value.trim().toLocaleLowerCase("id");
+      const filtered = students.filter(student => {
+        const hasLink = Boolean(student.url);
+        const matchesFilter = activeFilter === "all" ||
+          (activeFilter === "ready" && hasLink) ||
+          (activeFilter === "pending" && !hasLink);
+        const searchable = `${String(student.number).padStart(2,"0")} ${student.name}`.toLocaleLowerCase("id");
+        return matchesFilter && searchable.includes(query);
+      });
+
+      grid.innerHTML = filtered.map(student => {
+        const hasLink = Boolean(student.url);
+        const name = student.name.trim();
+        const safeName = escapeHTML(name);
+        const label = name || "Nama belum diisi";
+        const action = hasLink
+          ? `<a class="card-action" href="${escapeAttribute(student.url)}" target="_blank" rel="noopener noreferrer">Kunjungi website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>`
+          : `<span class="card-action disabled">COMING SOON <span aria-hidden="true">—</span></span>`;
+        return `
+          <article class="student-card ${hasLink ? "has-link" : ""}">
+            <div class="card-top">
+              <span class="number">NO. ${String(student.number).padStart(2,"0")}</span>
+              <span class="status"><i class="dot"></i>${hasLink ? "ONLINE" : "COMING SOON"}</span>
+            </div>
+            <div class="avatar">${personIcon}</div>
+            <h2 class="student-name ${name ? "" : "empty"}" aria-label="${escapeAttribute(label)}">${safeName || "Nama siswa"}</h2>
+            ${action}
+          </article>`;
+      }).join("");
+
+      resultCount.textContent = `${filtered.length} dari 36 siswa`;
+      emptyState.classList.toggle("show", filtered.length === 0);
+    }
+
+    function escapeHTML(value) {
+      return value.replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+      }[char]));
+    }
+    function escapeAttribute(value) {
+      return escapeHTML(String(value));
+    }
+
+    search.addEventListener("input", render);
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach(item => {
+          const selected = item === button;
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
